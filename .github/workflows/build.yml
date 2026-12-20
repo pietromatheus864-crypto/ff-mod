@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential curl git unzip perl clang lld
+          sudo apt-get install -y build-essential curl git unzip perl clang lld ldid
 
       - name: Install Theos
         run: |
@@ -29,15 +29,17 @@ jobs:
           echo "THEOS=$THEOS" >> $GITHUB_ENV
 
       - name: Build
+        working-directory: ios_modmenu
         run: |
           export THEOS=$HOME/theos
-          make clean package FINALPACKAGE=1
+          echo "THEOS=$THEOS"
+          ls -la $THEOS/makefiles/common.mk
+          make package FINALPACKAGE=1
 
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
           name: FFModMenu-package
           path: |
-            packages/*.deb
-            .theos/obj/**/*.dylib
-            .theos/obj/**/FFModMenu.dylib
+            ios_modmenu/packages/*.deb
+            ios_modmenu/.theos/obj/**/*.dylib
