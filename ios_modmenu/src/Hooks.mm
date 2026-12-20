@@ -4,11 +4,11 @@
 #import "Offsets.h"
 
 // Base do UnityFramework (arm64). Ajustar nome se necessário.
-static uintptr_t GetUnityBase() {
+__attribute__((unused)) static uintptr_t GetUnityBase() {
     return (uintptr_t)_dyld_get_image_header(0); // TODO: localizar imagem "UnityFramework" corretamente
 }
 
-static uintptr_t RVA(uintptr_t off) {
+__attribute__((unused)) static uintptr_t RVA(uintptr_t off) {
     if (!off) return 0;
     return GetUnityBase() + off;
 }
@@ -18,16 +18,16 @@ static uintptr_t RVA(uintptr_t off) {
 // static bool (*orig_get_IsDead)(void *self);
 // static int  (*orig_get_Team)(void *self);
 
-static void HideInjectedFiles() {
+__attribute__((unused)) static void HideInjectedFiles() {
     // TODO: ocultar dylibs/arquivos injetados (depende do ambiente/jb)
     // Chamado automaticamente quando bypass = ON
 }
 
-static void RestoreInjectedFilesVisibility() {
+__attribute__((unused)) static void RestoreInjectedFilesVisibility() {
     // TODO: restaurar estado
 }
 
-static void OnBypassChanged(bool enabled) {
+__attribute__((unused)) static void OnBypassChanged(bool enabled) {
     if (enabled) HideInjectedFiles();
     else RestoreInjectedFilesVisibility();
 }
