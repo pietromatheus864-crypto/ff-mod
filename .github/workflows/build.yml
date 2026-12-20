@@ -14,30 +14,28 @@ jobs:
 
       - name: Install dependencies
         run: |
-          brew install ldid make || true
+          brew install ldid
 
       - name: Install Theos
         run: |
           set -e
-          export THEOS=$HOME/theos
-          git clone --depth=1 https://github.com/theos/theos.git $THEOS
-          curl -L https://github.com/theos/sdks/archive/master.zip -o /tmp/sdks.zip
-          unzip -q /tmp/sdks.zip -d /tmp
-          mkdir -p $THEOS/sdks
-          cp -r /tmp/sdks-master/*.sdk $THEOS/sdks/ || true
+          export THEOS="$HOME/theos"
+          git clone --depth=1 https://github.com/theos/theos.git "$THEOS"
+          git clone --depth=1 https://github.com/theos/sdks.git /tmp/sdks
+          mkdir -p "$THEOS/sdks"
+          cp -R /tmp/sdks/*.sdk "$THEOS/sdks/" || true
+          ls "$THEOS/sdks"
           echo "THEOS=$THEOS" >> $GITHUB_ENV
 
       - name: Build
         working-directory: ios_modmenu
         run: |
-          export THEOS=$HOME/theos
-          echo "THEOS=$THEOS"
+          export THEOS="$HOME/theos"
           make FINALPACKAGE=1
 
-      - name: Upload package
+      - name: Upload dylib
         uses: actions/upload-artifact@v4
         with:
-          name: FFModMenu-package
+          name: FFModMenu-dylib
           path: |
-            ios_modmenu/.theos/obj/**/*
-            ios_modmenu/packages/*.deb
+            ios_modmenu/.theos/obj/**/*.dylib
