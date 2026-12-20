@@ -25,6 +25,8 @@ jobs:
           mkdir -p "$THEOS/sdks"
           cp -R /tmp/sdks/*.sdk "$THEOS/sdks/" || true
           ls "$THEOS/sdks"
+          (cd "$THEOS" && git submodule update --init --recursive) || true
+          "$THEOS/bin/update-theos" || true
           echo "THEOS=$THEOS" >> $GITHUB_ENV
 
       - name: Build
