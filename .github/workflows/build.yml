@@ -26,6 +26,8 @@ jobs:
           unzip -q /tmp/sdks.zip -d /tmp
           mkdir -p $THEOS/sdks
           cp -r /tmp/sdks-master/*.sdk $THEOS/sdks/ || true
+          cd $THEOS && git submodule update --init --recursive || true
+          $THEOS/bin/update-theos || true
           echo "THEOS=$THEOS" >> $GITHUB_ENV
 
       - name: Build
