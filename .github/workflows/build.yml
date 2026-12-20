@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential curl git unzip perl clang lld ldid
+          sudo apt-get install -y build-essential curl git unzip perl clang lld
 
       - name: Install Theos
         run: |
