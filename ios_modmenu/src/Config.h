@@ -41,7 +41,7 @@ struct Config {
     bool menu_open = true;
 };
 
-inline Config g_cfg;
+static Config g_cfg;
 
 inline void PanicDisableAll() {
     g_cfg.esp = false;
