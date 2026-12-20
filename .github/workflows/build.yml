@@ -34,12 +34,12 @@ jobs:
           export THEOS=$HOME/theos
           echo "THEOS=$THEOS"
           ls -la $THEOS/makefiles/common.mk
-          make package FINALPACKAGE=1
+          make FINALPACKAGE=1
 
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
           name: FFModMenu-package
           path: |
+            ios_modmenu/.theos/obj/**/*
             ios_modmenu/packages/*.deb
-            ios_modmenu/.theos/obj/**/*.dylib
