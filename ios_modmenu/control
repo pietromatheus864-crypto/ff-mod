@@ -1,0 +1,9 @@
+Package: com.pietr.ffmodmenu
+Name: FF Mod Menu
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Mod menu FF (painel preto/vermelho)
+Maintainer: pietr
+Author: pietr
+Section: Tweaks
+Depends: mobilesubstrate
