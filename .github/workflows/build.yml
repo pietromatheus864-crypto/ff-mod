@@ -1,34 +1,5 @@
-name: Build FFModMenu
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main, master ]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential curl git unzip perl clang lld
-
-      - name: Install Theos
-        run: |
-          set -e
-          export THEOS=$HOME/theos
-          git clone --depth=1 https://github.com/theos/theos.git $THEOS
-          curl -L https://github.com/theos/sdks/archive/master.zip -o /tmp/sdks.zip
-          unzip -q /tmp/sdks.zip -d /tmp
-          mkdir -p $THEOS/sdks
-          cp -r /tmp/sdks-master/*.sdk $THEOS/sdks/ || true
-          echo "THEOS=$THEOS" >> $GITHUB_ENV
-
       - name: Build
+        working-directory: ios_modmenu
         run: |
           export THEOS=$HOME/theos
           make clean package FINALPACKAGE=1
@@ -38,6 +9,5 @@ jobs:
         with:
           name: FFModMenu-package
           path: |
-            packages/*.deb
-            .theos/obj/**/*.dylib
-            .theos/obj/**/FFModMenu.dylib
+            ios_modmenu/packages/*.deb
+            ios_modmenu/.theos/obj/**/*.dylib
