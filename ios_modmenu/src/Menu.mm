@@ -115,7 +115,7 @@
     [self addSwitch:@"Bypass (auto oculta arquivos)" value:g_cfg.bypass key:@"bypass"];
 
     CGFloat y = 0;
-    for (UIView *v in self.stack.arrangedSubviews) { y += 44; }
+    for (UIView *v in self.stack.arrangedSubviews) { (void)v; y += 44; }
     self.scroll.contentSize = CGSizeMake(self.scroll.bounds.size.width, y + 20);
     self.stack.frame = CGRectMake(12, 0, self.scroll.bounds.size.width - 24, y);
 }
